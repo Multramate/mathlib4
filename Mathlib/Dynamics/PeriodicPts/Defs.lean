@@ -231,7 +231,9 @@ theorem biUnion_ptsOfPeriod : ⋃ n > 0, ptsOfPeriod f n = periodicPts f :=
 @[deprecated (since := "2026-12-01")] alias bUnion_ptsOfPeriod := biUnion_ptsOfPeriod
 
 theorem iUnion_pnat_ptsOfPeriod : ⋃ n : ℕ+, ptsOfPeriod f n = periodicPts f :=
-  iSup_subtype.trans <| biUnion_ptsOfPeriod f
+  Set.ext fun x ↦ by
+    simp only [Set.mem_iUnion, mem_periodicPts]
+    exact ⟨fun ⟨n, h⟩ ↦ ⟨n, n.val_pos, h⟩, fun ⟨n, hn, h⟩ ↦ ⟨⟨n, hn⟩, h⟩⟩
 
 variable {f}
 
